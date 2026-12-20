@@ -1,5 +1,5 @@
 // DbgVision
-// Copyright (c) 2024-2026 Henry++
+// Copyright (c) 2024-2027 Henry++
 
 #include "routine.h"
 
@@ -678,7 +678,7 @@ NTSTATUS _app_createevents (
 
 	if (status == STATUS_OBJECT_NAME_EXISTS)
 	{
-		_r_show_errormessage (hwnd, NULL, status, _r_locale_getstring (IDS_ERROR_DUPLICATE), ET_NONE);
+		_r_show_errormessage (hwnd, _r_locale_getstring (IDS_ERROR_DUPLICATE), NULL, status, ET_NONE);
 
 		NtTerminateProcess (NtCurrentProcess (), status);
 
@@ -687,7 +687,7 @@ NTSTATUS _app_createevents (
 
 	if (status != STATUS_SUCCESS)
 	{
-		_r_show_errormessage (hwnd, NULL, status, L"NtCreateEvent (Local\\DBWIN_BUFFER_READY)", ET_NATIVE);
+		_r_show_errormessage (hwnd, L"NtCreateEvent (Local\\DBWIN_BUFFER_READY)", NULL, status, ET_NATIVE);
 
 		return status;
 	}
@@ -703,7 +703,7 @@ NTSTATUS _app_createevents (
 
 	if (status != STATUS_SUCCESS)
 	{
-		_r_show_errormessage (hwnd, NULL, status, L"NtCreateEvent (Local\\DBWIN_DATA_READY)", ET_NATIVE);
+		_r_show_errormessage (hwnd, L"NtCreateEvent (Local\\DBWIN_DATA_READY)", NULL, status,ET_NATIVE);
 
 		return status;
 	}
@@ -719,7 +719,7 @@ NTSTATUS _app_createevents (
 
 	if (status != STATUS_SUCCESS)
 	{
-		_r_show_errormessage (hwnd, NULL, status, L"NtCreateEvent (Global\\DBWIN_BUFFER_READY)", ET_NATIVE);
+		_r_show_errormessage (hwnd, L"NtCreateEvent (Global\\DBWIN_BUFFER_READY)", NULL, status, ET_NATIVE);
 
 		return status;
 	}
@@ -734,7 +734,7 @@ NTSTATUS _app_createevents (
 	status = NtCreateEvent (&config.hready_global_evt, EVENT_ALL_ACCESS, &oa, SynchronizationEvent, TRUE);
 
 	if (status != STATUS_SUCCESS)
-		_r_show_errormessage (hwnd, NULL, status, L"NtCreateEvent (Global\\DBWIN_DATA_READY)", ET_NATIVE);
+		_r_show_errormessage (hwnd, L"NtCreateEvent (Global\\DBWIN_DATA_READY)", NULL, status, ET_NATIVE);
 
 	return status;
 }
@@ -761,7 +761,7 @@ VOID _app_initialize (
 
 	if (!ConvertStringSecurityDescriptorToSecurityDescriptorW (SECURITY_DESCRIPTOR, SDDL_REVISION, &config.sd, NULL))
 	{
-		_r_show_errormessage (hwnd, NULL, NtLastError (), L"ConvertStringSecurityDescriptorToSecurityDescriptorW", ET_WINDOWS);
+		_r_show_errormessage (hwnd, L"ConvertStringSecurityDescriptorToSecurityDescriptorW", NULL, NtLastError (), ET_WINDOWS);
 
 		NtTerminateProcess (NtCurrentProcess (), STATUS_SUCCESS);
 
@@ -798,12 +798,12 @@ VOID _app_initialize (
 		}
 		else
 		{
-			_r_show_errormessage (hwnd, NULL, status, L"NtMapViewOfSection", ET_NATIVE);
+			_r_show_errormessage (hwnd, L"NtMapViewOfSection", NULL, status, ET_NATIVE);
 		}
 	}
 	else
 	{
-		_r_show_errormessage (hwnd, NULL, status, L"NtCreateSection", ET_NATIVE);
+		_r_show_errormessage (hwnd, L"NtCreateSection", NULL, status, ET_NATIVE);
 	}
 }
 
